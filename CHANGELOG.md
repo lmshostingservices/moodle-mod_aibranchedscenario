@@ -2,6 +2,12 @@
 
 All notable changes to AI Branched Scenario are recorded here.
 
+## [v5.6.1] - 2026-12-01
+
+### Added
+- AI Course Builder: when the course has "Pictures and voiceover", each scenario gets its pictures and narration, priced in the estimate. Switched off, scenarios stay text only, as before.
+- AI Course Builder sets the scenario's workplace from the course's subject (for example a commercial cookery course gets a hospitality kitchen), instead of always a training room.
+
 ## [v5.6.0] - 2026-11-26
 
 ### Added

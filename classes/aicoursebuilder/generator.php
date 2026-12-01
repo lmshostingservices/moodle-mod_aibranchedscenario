@@ -16,8 +16,6 @@
 
 namespace mod_aibranchedscenario\aicoursebuilder;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * AI Course Builder adapter for AI Branched Scenario.
  *

@@ -16,8 +16,6 @@
 
 namespace mod_aibranchedscenario\aicoursebuilder;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Uses Branched Scenario's own tariff, job queue, generator, and draft storage.
  *
@@ -33,8 +31,53 @@ class native_adapter {
      * @return int
      */
     public static function estimate(array $brief): int {
-        $price = \mod_aibranchedscenario\local\schema::price_for(false, false);
+        $media = self::media($brief);
+        $price = \mod_aibranchedscenario\local\schema::price_for($media, $media);
         return (int)($price['total'] ?? 0);
+    }
+
+    /**
+     * Whether the teacher chose pictures and voiceover in AI Course Builder (on unless switched off).
+     *
+     * @param array $brief
+     * @return bool
+     */
+    public static function media(array $brief): bool {
+        $program = is_array($brief['program'] ?? null) ? $brief['program'] : [];
+        return !array_key_exists('media', $program) || !empty($program['media']);
+    }
+
+    /**
+     * The scenario's industry and setting, from the course's subject and sector.
+     *
+     * @param array $program
+     * @return array industry, industryother, setting, settingother
+     */
+    public static function workplace(array $program): array {
+        $subject = trim((string)($program['subject'] ?? ''));
+        $text = \core_text::strtolower($subject . ' ' . ($program['sector'] ?? '') . ' ' . ($program['level'] ?? ''));
+        $map = [
+            '/cook|kitchen|chef|hospitality|food|cafe|restaurant/' => ['hospitality', 'kitchen'],
+            '/aged care|ageing|aging/' => ['agedcare', 'residentroom'],
+            '/nurs|health|clinic|hospital|medic/' => ['healthcare', 'hospitalward'],
+            '/construct|building|carpent|plumb|electric/' => ['construction', 'constructionsite'],
+            '/retail|shop|sales/' => ['retail', 'shopfloor'],
+            '/mining|mine/' => ['mining', 'minesite'],
+            '/community|disability|youth|social/' => ['communityservices', 'clienthome'],
+            '/school|teach|education|early childhood|childcare/' => ['education', 'classroom'],
+            '/warehouse|logistic|forklift/' => ['manufacturing', 'warehouse'],
+            '/business|office|admin|finance|account/' => ['financialservices', 'advisoroffice'],
+        ];
+        foreach ($map as $pattern => [$industry, $setting]) {
+            if (preg_match($pattern, $text)) {
+                return [$industry, '', $setting, ''];
+            }
+        }
+        if ($subject === '') {
+            return ['training', '', 'trainingroom', ''];
+        }
+        return ['other', \core_text::substr($subject, 0, 120), 'other',
+            \core_text::substr('A typical ' . $subject . ' workplace', 0, 255)];
     }
 
     /**
@@ -69,17 +112,19 @@ class native_adapter {
                 (string)($program['level'] ?? ''),
                 (string)($program['sector'] ?? ''),
             ]))),
-            'industry' => 'training',
-            'setting' => 'trainingroom',
+            'industry' => self::workplace($program)[0],
+            'industryother' => self::workplace($program)[1],
+            'setting' => self::workplace($program)[2],
+            'settingother' => self::workplace($program)[3],
         ]);
         \mod_aibranchedscenario\local\scenario_manager::save_source($scenario, $source);
 
-        // This adapter quotes text-only generation. Prevent the module's media pipeline
-        // from adding unquoted image or narration operations after scenario generation.
+        // Pictures and narration only when the teacher chose them (and they are in the approved price).
+        $media = self::media($brief);
         $DB->update_record('aibranchedscenario', (object)[
             'id' => (int)$scenario->id,
-            'enableimages' => 0,
-            'enableaudio' => 0,
+            'enableimages' => $media ? 1 : 0,
+            'enableaudio' => $media ? 1 : 0,
             'timemodified' => time(),
         ]);
         return (string)(new \mod_aibranchedscenario\local\generator())->queue_scenario(
@@ -111,7 +156,8 @@ class native_adapter {
             'jobtype' => \mod_aibranchedscenario\local\ai\provider::OP_SCENARIO,
         ]);
         if (!$job) {
-            return ['status' => 'failed', 'retryable' => false, 'error' => 'The Branched Scenario job was not found for this activity.'];
+            return ['status' => 'failed', 'retryable' => false,
+                'error' => 'The Branched Scenario job was not found for this activity.'];
         }
         if ($job->status === \mod_aibranchedscenario\local\generator::JOB_READY) {
             $definition = \mod_aibranchedscenario\local\scenario_manager::get_working_definition($scenario, 1);
