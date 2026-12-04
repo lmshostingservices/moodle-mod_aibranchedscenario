@@ -160,17 +160,17 @@ class submit_choice extends external_api {
             'seq'             => new external_value(PARAM_INT, 'Sequence number recorded'),
             'signal'          => new external_value(PARAM_ALPHA, 'Whether the choice read as positive, neutral or negative'),
             'consequence'     => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'What happened next'
             ),
             'consequenceparas' => helper::paragraphs_structure('Consequence as plain text; escape before use as HTML'),
             'feedback'        => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Instructional feedback'
             ),
             'feedbackparas'    => helper::paragraphs_structure('Feedback as plain text; escape before use as HTML'),
             'principle'       => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Decision principle this choice tested'
             ),
             'audiourl'        => new external_value(PARAM_URL, 'Narration for this consequence, or empty'),

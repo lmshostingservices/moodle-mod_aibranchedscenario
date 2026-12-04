@@ -50,27 +50,27 @@ class save_node_text extends external_api {
             'nodeid' => new external_value(PARAM_ALPHANUMEXT, 'Node identifier'),
             'fields' => new external_single_structure([
                 'title'             => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Node title',
                     VALUE_OPTIONAL
                 ),
                 'situation'         => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Situation text',
                     VALUE_OPTIONAL
                 ),
                 'facilitatorspeech' => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Spoken line',
                     VALUE_OPTIONAL
                 ),
                 'challenge'         => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Direct question',
                     VALUE_OPTIONAL
                 ),
                 'summary'           => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Outcome summary',
                     VALUE_OPTIONAL
                 ),
@@ -79,17 +79,17 @@ class save_node_text extends external_api {
                 new external_single_structure([
                     'id'          => new external_value(PARAM_ALPHANUMEXT, 'Choice identifier, empty for a new one'),
                     'text'        => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'Choice text',
                         VALUE_OPTIONAL
                     ),
                     'consequence' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'Consequence text',
                         VALUE_OPTIONAL
                     ),
                     'feedback'    => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'Instructional feedback',
                         VALUE_OPTIONAL
                     ),
@@ -99,7 +99,7 @@ class save_node_text extends external_api {
                     // sentence or two against each option in the editor" named a control
                     // that did not exist.
                     'outcomenote' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'Where this option leads',
                         VALUE_OPTIONAL
                     ),

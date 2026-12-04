@@ -2,7 +2,7 @@
 Feature: A teacher can add a branching scenario and open the authoring wizard
   In order to build a branching scenario from my own source material
   As a teacher
-  I need to add the activity and reach the six step authoring wizard
+  I need to add the activity and reach the authoring wizard
 
   Background:
     Given the following "courses" exist:
@@ -17,23 +17,21 @@ Feature: A teacher can add a branching scenario and open the authoring wizard
 
   Scenario: A teacher adds the activity to a course
     Given I am on the "Course 1" course page logged in as teacher1
-    When I add a "AI Branched Scenario" activity to course "Course 1" section "1" and I fill the form with:
+    When I add a "aibranchedscenario" activity to course "Course 1" section "1" and I fill the form with:
       | Activity name | Handling a hazard report |
       | Description   | Report the fault fast.   |
     Then I should see "Handling a hazard report"
 
-  Scenario: The authoring wizard offers all six steps
+  Scenario: The authoring wizard offers its three steps
     Given the following "activities" exist:
       | activity            | course | name                     | intro                  |
       | aibranchedscenario  | C1     | Handling a hazard report | Report the fault fast. |
     And I am on the "Handling a hazard report" "aibranchedscenario activity" page logged in as teacher1
     When I follow "Edit scenario"
-    Then I should see "Source"
-    And I should see "The scene"
-    And I should see "The challenge"
-    And I should see "The people"
-    And I should see "Design"
-    And I should see "Build and publish"
+    Then I should see "Build a branched scenario"
+    And I should see "What it is about"
+    And I should see "Get it written"
+    And I should see "Check and build"
 
   Scenario: An unpublished scenario tells a learner there is nothing to play yet
     Given the following "users" exist:

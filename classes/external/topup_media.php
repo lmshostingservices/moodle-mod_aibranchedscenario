@@ -228,7 +228,7 @@ class topup_media extends external_api {
                 new external_single_structure([
                     'key'  => new external_value(PARAM_ALPHANUMEXT, 'The image key'),
                     'what' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'What it should illustrate'
                     ),
                 ]),
@@ -256,7 +256,7 @@ class topup_media extends external_api {
             'made'   => new external_value(PARAM_INT, 'Pictures that reached the revision'),
             'wanted' => new external_value(PARAM_INT, 'Pictures this run was asked for'),
             'note'   => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Why a run fell short, or empty'
             ),
         ]);

@@ -60,6 +60,7 @@ class get_generation_plan extends external_api {
      * Estimate the run.
      *
      * @param int $cmid Course module id.
+     * @param int $tiers
      * @return array
      */
     public static function execute(int $cmid, int $tiers = 1): array {
@@ -211,7 +212,7 @@ class get_generation_plan extends external_api {
             'decisions'     => new external_value(PARAM_INT, 'Decision points the scenario will contain'),
             'scenes'        => new external_value(PARAM_INT, 'Scenes the scenario will contain'),
             'price'         => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'What this scenario costs, formatted'
             ),
             'pricetotal'    => new external_value(PARAM_INT, 'What this scenario costs, in credits'),

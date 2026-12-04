@@ -656,6 +656,7 @@ class image_prompt {
      *
      * @param array $node The node.
      * @param bool $crisis Whether this is the crisis variant.
+     * @param array $definition
      * @return string
      */
     protected static function feel(array $node, bool $crisis, array $definition = []): string {
@@ -1121,6 +1122,7 @@ class image_prompt {
      * Bring a composed brief within the length the service accepts.
      *
      * @param string $prompt Composed brief.
+     * @param int $max
      * @return string
      */
     protected static function fit(string $prompt, int $max = self::MAX_PROMPT): string {

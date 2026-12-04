@@ -306,6 +306,7 @@
    carries its own. Removing the shell's padding for the player's sake took the wizard's
    breathing room with it and left its first and last elements against the card edge. */
 .aibs-wizard .aibs-shell {
+    /* stylelint-disable-next-line csstree/validator */
     padding: clamp(18px, 2.2vw, 32px);
 }
 
@@ -321,21 +322,42 @@
    nothing else on the page. A site that wants its own face can still override it. */
 .aibs-player,
 .aibs-wizard {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-        "Noto Sans", sans-serif;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        Arial,
+        "Noto Sans",
+        sans-serif;
 }
 
 /* Headings are what a theme reaches for first, so they are told as well as inherited. */
-.aibs-player h1, .aibs-player h2, .aibs-player h3, .aibs-player h4,
-.aibs-player h5, .aibs-player h6,
-.aibs-wizard h1, .aibs-wizard h2, .aibs-wizard h3, .aibs-wizard h4,
-.aibs-wizard h5, .aibs-wizard h6 {
+.aibs-player h1,
+.aibs-player h2,
+.aibs-player h3,
+.aibs-player h4,
+.aibs-player h5,
+.aibs-player h6,
+.aibs-wizard h1,
+.aibs-wizard h2,
+.aibs-wizard h3,
+.aibs-wizard h4,
+.aibs-wizard h5,
+.aibs-wizard h6 {
     font-family: inherit;
 }
 
 /* A control does not inherit the page's font unless it is told to. */
-.aibs-player button, .aibs-player input, .aibs-player select, .aibs-player textarea,
-.aibs-wizard button, .aibs-wizard input, .aibs-wizard select, .aibs-wizard textarea {
+.aibs-player button,
+.aibs-player input,
+.aibs-player select,
+.aibs-player textarea,
+.aibs-wizard button,
+.aibs-wizard input,
+.aibs-wizard select,
+.aibs-wizard textarea {
     font-family: inherit;
 }
 
@@ -401,6 +423,7 @@
 }
 
 .aibs-masthead-compact .aibs-title {
+    /* stylelint-disable-next-line csstree/validator */
     font-size: clamp(1.1rem, .95rem + .6vw, 1.4rem);
 }
 
@@ -453,6 +476,7 @@
 
 .aibs-title {
     color: var(--aibs-text);
+    /* stylelint-disable-next-line csstree/validator */
     font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem);
     font-weight: var(--aibs-weight-strong);
     letter-spacing: -.02em;
@@ -510,7 +534,9 @@
     display: block;
     flex: 0 0 auto;
     height: 12px;
-    transition: background-color .3s var(--aibs-ease), border-color .3s var(--aibs-ease),
+    transition:
+        background-color .3s var(--aibs-ease),
+        border-color .3s var(--aibs-ease),
         transform .3s var(--aibs-ease);
     width: 12px;
 }
@@ -588,9 +614,10 @@
     background: var(--aibs-canvas);
     border-bottom: 1px solid var(--aibs-border);
     margin: 0;
+    /* stylelint-disable-next-line csstree/validator */
     padding: 8px clamp(14px, 1.6vw, 22px);
     position: sticky;
-    top: var(--aibs-sticky-top, 0px);
+    top: var(--aibs-sticky-top, 0);
     z-index: 20;
 }
 
@@ -782,7 +809,9 @@
     height: 34px;
     justify-content: center;
     padding: 0;
-    transition: background-color .18s var(--aibs-ease), border-color .18s var(--aibs-ease),
+    transition:
+        background-color .18s var(--aibs-ease),
+        border-color .18s var(--aibs-ease),
         color .18s var(--aibs-ease);
     width: 34px;
 }
@@ -849,8 +878,13 @@
 }
 
 @keyframes aibs-audiopulse {
-    0%, 100% { opacity: .35; }
-    50% { opacity: 1; }
+    0%,
+    100% {
+        opacity: .35;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -890,6 +924,7 @@
     flex-direction: column;
     gap: 10px;
     left: 50%;
+    /* stylelint-disable-next-line csstree/validator */
     max-width: min(420px, calc(100vw - 32px));
     pointer-events: none;
     position: fixed;
@@ -914,7 +949,8 @@
     padding: 12px 16px;
     pointer-events: auto;
     transform: translateY(10px) scale(.98);
-    transition: opacity .26s cubic-bezier(.2, .7, .3, 1),
+    transition:
+        opacity .26s cubic-bezier(.2, .7, .3, 1),
         transform .26s cubic-bezier(.2, .7, .3, 1);
 }
 
@@ -986,6 +1022,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .aibs-toast {
+        /* stylelint-disable-next-line time-min-milliseconds */
         transition-duration: .01ms;
     }
 }
@@ -1090,12 +1127,14 @@
     border-radius: var(--aibs-radius);
     box-shadow: var(--aibs-shadow);
     margin-top: 8px;
+    /* stylelint-disable-next-line csstree/validator */
     max-height: min(60vh, 420px);
     overflow-y: auto;
     padding: 18px;
     position: absolute;
     inset-inline-end: 0;
     top: 100%;
+    /* stylelint-disable-next-line csstree/validator */
     width: min(520px, calc(100vw - 32px));
     z-index: 30;
 }
@@ -1185,6 +1224,7 @@
     box-shadow: var(--aibs-shadow);
     margin-bottom: 18px;
     overflow: hidden;
+    /* stylelint-disable-next-line csstree/validator */
     padding: clamp(18px, 2.2vw, 30px);
 }
 
@@ -1207,6 +1247,7 @@
 .aibs-player [hidden],
 .aibs-wizard [hidden],
 .aibs-region[hidden] {
+    /* stylelint-disable-next-line declaration-no-important */
     display: none !important;
 }
 
@@ -1437,6 +1478,7 @@
    page you could scroll. On a fixed frame they compete with the options, which are the
    only part the learner actually has to reach, so the whole screen is drawn tighter. */
 .aibs-node-body {
+    /* stylelint-disable-next-line csstree/validator */
     padding: clamp(16px, 1.6vw, 22px);
 }
 
@@ -1541,8 +1583,11 @@
     gap: 14px;
     padding: 12px 16px;
     text-align: start;
-    transition: border-color .2s var(--aibs-ease), box-shadow .2s var(--aibs-ease),
-        transform .2s var(--aibs-ease), background-color .2s var(--aibs-ease);
+    transition:
+        border-color .2s var(--aibs-ease),
+        box-shadow .2s var(--aibs-ease),
+        transform .2s var(--aibs-ease),
+        background-color .2s var(--aibs-ease);
     width: 100%;
 }
 
@@ -1552,12 +1597,15 @@
    white before the learner had touched anything. Measured at a contrast of 1.0. */
 .path-mod-aibranchedscenario .aibs-choice,
 .aibs-choice {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
 .path-mod-aibranchedscenario .aibs-choice .aibs-choice-text,
 .aibs-choice .aibs-choice-text {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
@@ -1570,9 +1618,11 @@
    the cursor made every option look chosen for as long as the pointer was over it. */
 .path-mod-aibranchedscenario .aibs-choice:hover:not(:disabled),
 .aibs-choice:hover:not(:disabled) {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
     border-color: var(--aibs-accent);
     box-shadow: var(--aibs-shadow-lg);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     transform: translateY(-2px);
 }
@@ -1582,14 +1632,17 @@
    keyboard indicator on every mouse click. */
 .path-mod-aibranchedscenario .aibs-choice:focus,
 .aibs-choice:focus {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
 .path-mod-aibranchedscenario .aibs-choice:focus-visible,
 .aibs-choice:focus-visible {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-accent-soft) !important;
     border-color: var(--aibs-accent);
     box-shadow: 0 0 0 4px var(--aibs-accent-soft);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     outline: 2px solid var(--aibs-accent);
     outline-offset: 2px;
@@ -1597,6 +1650,7 @@
 
 .path-mod-aibranchedscenario .aibs-choice:active:not(:disabled),
 .aibs-choice:active:not(:disabled) {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
@@ -1608,7 +1662,9 @@
    hover rules need to outrank a theme. */
 .path-mod-aibranchedscenario .aibs-choice:disabled,
 .aibs-choice:disabled {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     cursor: default;
     opacity: .55;
@@ -1618,8 +1674,10 @@
 .path-mod-aibranchedscenario .aibs-choice.aibs-is-chosen:disabled,
 .aibs-choice.aibs-is-chosen,
 .aibs-choice.aibs-is-chosen:disabled {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-accent-soft) !important;
     border-color: var(--aibs-accent);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     opacity: 1;
 }
@@ -1628,6 +1686,7 @@
 .aibs-choice.aibs-is-chosen .aibs-choice-text,
 .path-mod-aibranchedscenario .aibs-choice:disabled .aibs-choice-text,
 .aibs-choice:disabled .aibs-choice-text {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
@@ -1788,8 +1847,11 @@
     line-height: var(--aibs-leading-tight);
     min-height: 44px;
     padding: 11px 20px;
-    transition: background-color .2s var(--aibs-ease), border-color .2s var(--aibs-ease),
-        box-shadow .2s var(--aibs-ease), transform .2s var(--aibs-ease);
+    transition:
+        background-color .2s var(--aibs-ease),
+        border-color .2s var(--aibs-ease),
+        box-shadow .2s var(--aibs-ease),
+        transform .2s var(--aibs-ease);
 }
 
 .aibs-btn:focus-visible {
@@ -1817,8 +1879,10 @@
 .path-mod-aibranchedscenario .aibs-btn-primary:focus,
 .path-mod-aibranchedscenario .aibs-btn-primary:active,
 .aibs-btn-primary:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-accent) !important;
     box-shadow: var(--aibs-shadow-lg);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-accent) !important;
     transform: translateY(-1px);
 }
@@ -1834,9 +1898,11 @@
 .path-mod-aibranchedscenario .aibs-btn-secondary:focus,
 .path-mod-aibranchedscenario .aibs-btn-secondary:active,
 .aibs-btn-secondary:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
     border-color: var(--aibs-accent-border);
     box-shadow: var(--aibs-shadow-sm);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     transform: translateY(-1px);
 }
@@ -1851,7 +1917,9 @@
 .path-mod-aibranchedscenario .aibs-btn-ghost:focus,
 .path-mod-aibranchedscenario .aibs-btn-ghost:active,
 .aibs-btn-ghost:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface-alt) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
@@ -1868,12 +1936,14 @@
 .path-mod-aibranchedscenario .aibs-btn:active:not(:disabled),
 .aibs-btn:active:not(:disabled) {
     transform: translateY(1px) scale(.985);
+    /* stylelint-disable-next-line time-min-milliseconds */
     transition-duration: .08s;
 }
 
 .path-mod-aibranchedscenario .aibs-choice:active:not(:disabled),
 .aibs-choice:active:not(:disabled) {
     transform: translateY(1px) scale(.995);
+    /* stylelint-disable-next-line time-min-milliseconds */
     transition-duration: .08s;
 }
 
@@ -1882,6 +1952,7 @@
 .path-mod-aibranchedscenario .aibs-option:active:not(:disabled),
 .aibs-option:active:not(:disabled) {
     transform: scale(.94);
+    /* stylelint-disable-next-line time-min-milliseconds */
     transition-duration: .08s;
 }
 
@@ -2043,6 +2114,7 @@
     .path-mod-aibranchedscenario .aibs-journey .aibs-journey-list,
     .aibs-journey .aibs-journey-list {
         align-items: start;
+        /* stylelint-disable-next-line csstree/validator */
         column-gap: clamp(14px, 1.6vw, 24px);
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2074,7 +2146,9 @@
 .aibs-scripted .aibs-script-item {
     opacity: 0;
     transform: translateY(14px);
-    transition: opacity .38s var(--aibs-ease), transform .38s var(--aibs-ease),
+    transition:
+        opacity .38s var(--aibs-ease),
+        transform .38s var(--aibs-ease),
         box-shadow .2s var(--aibs-ease);
 }
 
@@ -2137,6 +2211,7 @@
     .path-mod-aibranchedscenario .aibs-lastpage .aibs-takeaways,
     .aibs-lastpage .aibs-takeaways {
         align-items: start;
+        /* stylelint-disable-next-line csstree/validator */
         column-gap: clamp(14px, 1.6vw, 24px);
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2266,7 +2341,6 @@
     padding: 12px 16px;
     transition: box-shadow .2s var(--aibs-ease), transform .2s var(--aibs-ease);
 }
-
 
 
 /* The same numbered disc the takeaways wear, so a list of points is drawn one way across
@@ -2635,7 +2709,9 @@
 }
 
 @keyframes aibs-workpulse {
-    50% { opacity: .45; }
+    50% {
+        opacity: .45;
+    }
 }
 
 .aibs-worknote {
@@ -2745,6 +2821,7 @@ body.aibs-work-locked {
 }
 
 .aibs-enter .aibs-choice:nth-child(1) {
+    /* stylelint-disable-next-line time-min-milliseconds */
     animation-delay: .07s;
 }
 
@@ -2792,8 +2869,11 @@ body.aibs-work-locked {
     font-weight: var(--aibs-weight-label);
     gap: 8px;
     padding: 8px 16px;
-    transition: background-color .2s var(--aibs-ease), border-color .2s var(--aibs-ease),
-        color .2s var(--aibs-ease), transform .2s var(--aibs-ease);
+    transition:
+        background-color .2s var(--aibs-ease),
+        border-color .2s var(--aibs-ease),
+        color .2s var(--aibs-ease),
+        transform .2s var(--aibs-ease);
 }
 
 /* A theme that paints a dark grey hover background on every button turned these into
@@ -2804,12 +2884,14 @@ body.aibs-work-locked {
 .path-mod-aibranchedscenario .aibs-wizard-step:focus-visible,
 .aibs-wizard-step:hover,
 .aibs-wizard-step:focus-visible {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
     border-color: var(--aibs-accent-border);
     /* The background was pinned here and the text colour was not, so a theme that paints
        white text on every hovered button won - and the label went white on the step's own
        white surface, which is a step that disappears when you point at it. Both halves of
        a colour pair have to be stated or neither is. */
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-muted) !important;
     transform: translateY(-1px);
 }
@@ -2820,7 +2902,9 @@ body.aibs-work-locked {
 .path-mod-aibranchedscenario .aibs-wizard-step[aria-current="step"]:focus-visible,
 .aibs-wizard-step[aria-current="step"]:hover,
 .aibs-wizard-step[aria-current="step"]:focus-visible {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-accent-strong) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-accent) !important;
 }
 
@@ -2828,6 +2912,7 @@ body.aibs-work-locked {
 .path-mod-aibranchedscenario .aibs-wizard-step.aibs-is-complete:focus-visible,
 .aibs-wizard-step.aibs-is-complete:hover,
 .aibs-wizard-step.aibs-is-complete:focus-visible {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-accent-strong) !important;
 }
 
@@ -2887,7 +2972,9 @@ body.aibs-work-locked {
 .aibs-input:focus,
 .aibs-textarea:focus,
 .aibs-select:focus {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     border-color: var(--aibs-accent);
     box-shadow: 0 0 0 4px var(--aibs-accent-soft);
@@ -2919,8 +3006,11 @@ body.aibs-work-locked {
     min-height: 52px;
     padding: 12px 16px;
     text-align: start;
-    transition: background-color .18s var(--aibs-ease), border-color .18s var(--aibs-ease),
-        box-shadow .18s var(--aibs-ease), transform .18s var(--aibs-ease);
+    transition:
+        background-color .18s var(--aibs-ease),
+        border-color .18s var(--aibs-ease),
+        box-shadow .18s var(--aibs-ease),
+        transform .18s var(--aibs-ease);
 }
 
 /* The chosen one carries the accent on its border and a soft fill, not a colour swap: a
@@ -2935,9 +3025,11 @@ body.aibs-work-locked {
 
 .path-mod-aibranchedscenario .aibs-optiongrid .aibs-option:hover,
 .aibs-optiongrid .aibs-option:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-accent-soft) !important;
     border-color: var(--aibs-accent-border);
     box-shadow: var(--aibs-shadow);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     transform: translateY(-1px);
 }
@@ -2946,8 +3038,10 @@ body.aibs-work-locked {
    of the hover is that it lifts, not that it changes what it is. */
 .path-mod-aibranchedscenario .aibs-option[aria-pressed="true"]:hover,
 .aibs-option[aria-pressed="true"]:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-accent-soft) !important;
     border-color: var(--aibs-accent);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-accent-strong) !important;
     transform: translateY(-1px);
 }
@@ -2957,7 +3051,8 @@ body.aibs-work-locked {
     border-color: var(--aibs-accent);
     color: var(--aibs-accent-strong);
     font-weight: var(--aibs-weight-label);
-}.aibs-wizard-actions {
+}
+.aibs-wizard-actions {
     border-top: 1px solid var(--aibs-border-soft);
     display: flex;
     flex-wrap: wrap;
@@ -3100,9 +3195,13 @@ body.aibs-work-locked {
 @media (prefers-reduced-motion: reduce) {
     .aibs-player *,
     .aibs-wizard * {
+        /* stylelint-disable-next-line declaration-no-important, time-min-milliseconds */
         animation-duration: .01ms !important;
+        /* stylelint-disable-next-line declaration-no-important */
         animation-iteration-count: 1 !important;
+        /* stylelint-disable-next-line declaration-no-important */
         scroll-behavior: auto !important;
+        /* stylelint-disable-next-line declaration-no-important, time-min-milliseconds */
         transition-duration: .01ms !important;
     }
 
@@ -3132,7 +3231,9 @@ body.aibs-work-locked {
        keeps turning, slowly. */
     .aibs-player .aibs-spinner,
     .aibs-wizard .aibs-spinner {
+        /* stylelint-disable-next-line declaration-no-important */
         animation-duration: 2.4s !important;
+        /* stylelint-disable-next-line declaration-no-important */
         animation-iteration-count: infinite !important;
     }
 }
@@ -3182,6 +3283,7 @@ body.aibs-work-locked {
        TAUGHT records only half of it. It is hidden on screen once the scenario starts. */
     .path-mod-aibranchedscenario .aibs-brief[hidden],
     .path-mod-aibranchedscenario .aibs-brief {
+        /* stylelint-disable-next-line declaration-no-important */
         display: block !important;
     }
 
@@ -3255,7 +3357,9 @@ body.aibs-work-locked {
 
 .path-mod-aibranchedscenario .aibs-disclosure-summary:hover,
 .aibs-disclosure-summary:hover {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface-alt) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
 }
 
@@ -3512,15 +3616,18 @@ body.aibs-work-locked {
     background: var(--aibs-accent);
     border: 2px solid var(--aibs-on-photo);
     border-radius: 999px;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-accent) !important;
     display: inline-flex;
     flex: none;
     /* Shrinks with the screen rather than holding a fixed 42px that a narrow phone
        cannot fit alongside the name beside it. */
+    /* stylelint-disable-next-line csstree/validator */
     height: clamp(34px, 9vw, 42px);
     justify-content: center;
     padding: 0;
     position: relative;
+    /* stylelint-disable-next-line csstree/validator */
     width: clamp(34px, 9vw, 42px);
 }
 
@@ -3557,9 +3664,15 @@ button.aibs-avatar {
 }
 
 @keyframes aibs-avatar-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, .75); }
-    70%  { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, .75);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3605,6 +3718,7 @@ button.aibs-avatar {
 .aibs-rings {
     display: flex;
     flex-direction: column;
+    /* stylelint-disable-next-line csstree/validator */
     gap: clamp(10px, 1.4vw, 16px);
     list-style: none;
     margin: 20px 0 0;
@@ -3625,6 +3739,7 @@ button.aibs-avatar {
     align-items: center;
     background: var(--aibs-surface-alt);
     border-radius: var(--aibs-radius-sm);
+    /* stylelint-disable-next-line csstree/validator */
     column-gap: clamp(10px, 1.4vw, 16px);
     display: grid;
     /* THREE COLUMNS, BECAUSE THERE ARE THREE THINGS.
@@ -3634,6 +3749,7 @@ button.aibs-avatar {
        the arrow sat in the middle of the word. The change has a column of its own now, so
        the name has somewhere to stop. */
     grid-template-columns: auto minmax(0, 1fr) auto;
+    /* stylelint-disable-next-line csstree/validator */
     padding: clamp(10px, 1.4vw, 14px) clamp(12px, 1.6vw, 18px);
     row-gap: 2px;
     text-align: start;
@@ -4166,6 +4282,7 @@ button.aibs-avatar {
     background: var(--aibs-surface);
     border: 1px solid var(--aibs-border);
     border-radius: 999px;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     cursor: pointer;
     display: inline-flex;
@@ -4209,13 +4326,16 @@ button.aibs-avatar {
 .aibs-iconbtn[aria-pressed="true"],
 .path-mod-aibranchedscenario .aibs-iconbtn.aibs-is-on,
 .aibs-iconbtn.aibs-is-on {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-invert) !important;
     border-color: var(--aibs-invert);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-invert) !important;
 }
 
 .aibs-iconbtn[aria-pressed="true"] .aibs-icon,
 .aibs-iconbtn.aibs-is-on .aibs-icon {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-invert) !important;
 }
 
@@ -4233,8 +4353,10 @@ button.aibs-avatar {
 .path-mod-aibranchedscenario .aibs-iconbtn:focus-visible,
 .aibs-iconbtn:hover,
 .aibs-iconbtn:focus-visible {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface) !important;
     border-color: var(--aibs-accent-border);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-text) !important;
     transform: translateY(-1px);
 }
@@ -4248,8 +4370,10 @@ button.aibs-avatar {
 .aibs-iconbtn[aria-pressed="true"]:focus-visible,
 .aibs-iconbtn.aibs-is-on:hover,
 .aibs-iconbtn.aibs-is-on:focus-visible {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-invert) !important;
     border-color: var(--aibs-invert);
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-invert) !important;
 }
 
@@ -4269,6 +4393,7 @@ button.aibs-avatar {
    it, which is how an accent-blue arrow ended up on a dark grey disc. */
 .aibs-iconbtn[aria-pressed="true"] .aibs-icon,
 .aibs-iconbtn.aibs-is-on .aibs-icon {
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-invert) !important;
 }
 
@@ -4277,6 +4402,7 @@ button.aibs-avatar {
 .aibs-iconbtn[aria-pressed="true"] .aibs-audiobtn-icon,
 .aibs-iconbtn.aibs-is-on .aibs-audiobtn-icon {
     background: transparent;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-invert) !important;
 }
 
@@ -4306,6 +4432,7 @@ button.aibs-avatar {
 
 .aibs-player:fullscreen .aibs-slide {
     margin-inline: auto;
+    /* stylelint-disable-next-line csstree/validator */
     max-width: min(1600px, 100%);
 }
 
@@ -4320,6 +4447,7 @@ button.aibs-avatar {
     }
 
     .aibs-player:fullscreen .aibs-node-body {
+        /* stylelint-disable-next-line csstree/validator */
         padding: clamp(18px, 2vw, 34px);
     }
 }
@@ -4417,13 +4545,18 @@ button.aibs-avatar {
     .path-mod-aibranchedscenario .aibs-player.aibs-no-frame .aibs-slide,
     .path-mod-aibranchedscenario .aibs-player.aibs-no-frame .aibs-consequence,
     .path-mod-aibranchedscenario .aibs-player.aibs-no-frame .aibs-deckslide {
+        /* stylelint-disable-next-line declaration-no-important */
         height: auto !important;
+        /* stylelint-disable-next-line declaration-no-important */
         max-height: none !important;
+        /* stylelint-disable-next-line declaration-no-important */
         overflow: visible !important;
     }
 
     .path-mod-aibranchedscenario .aibs-player.aibs-no-frame .aibs-node-body {
+        /* stylelint-disable-next-line declaration-no-important */
         height: auto !important;
+        /* stylelint-disable-next-line declaration-no-important */
         overflow: visible !important;
     }
 
@@ -4608,6 +4741,7 @@ button.aibs-avatar {
         display: flex;
         flex-direction: column;
         justify-content: center;
+        /* stylelint-disable-next-line csstree/validator */
         padding: clamp(24px, 3vw, 56px);
     }
 
@@ -4742,6 +4876,7 @@ button.aibs-avatar {
 }
 
 .aibs-history[hidden] {
+    /* stylelint-disable-next-line declaration-no-important */
     display: none !important;
 }
 
@@ -4796,12 +4931,14 @@ button.aibs-avatar {
     box-shadow: var(--aibs-shadow);
     inset-inline-end: 0;
     margin-top: 8px;
+    /* stylelint-disable-next-line csstree/validator */
     max-height: min(60vh, 420px);
     overflow-y: auto;
     padding: 16px;
     position: absolute;
     text-align: start;
     top: 100%;
+    /* stylelint-disable-next-line csstree/validator */
     width: min(420px, calc(100vw - 32px));
     z-index: 30;
 }
@@ -5064,6 +5201,7 @@ button.aibs-avatar {
 
 .aibs-finish-score .aibs-endstat-score {
     color: var(--aibs-accent);
+    /* stylelint-disable-next-line csstree/validator */
     font-size: clamp(3rem, 6vw, 4.6rem);
     font-variant-numeric: tabular-nums;
     font-weight: var(--aibs-weight-figure);
@@ -5164,7 +5302,9 @@ button.aibs-avatar {
 }
 
 @keyframes aibs-draw {
-    to { stroke-dashoffset: 0; }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 .aibs-finish-burst {
@@ -5188,11 +5328,17 @@ button.aibs-avatar {
    Two stages, because a piece that fades from the first frame never reads as falling: it
    holds its colour through most of the drop and goes out near the floor. */
 @keyframes aibs-fall {
-    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
-    82%  { opacity: 1; }
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    82% {
+        opacity: 1;
+    }
     100% {
         opacity: 0;
-        transform: translate3d(var(--aibs-drift, 0), var(--aibs-fall, 320px), 0)
+        transform:
+            translate3d(var(--aibs-drift, 0), var(--aibs-fall, 320px), 0)
             rotate(var(--aibs-spin, 360deg));
     }
 }
@@ -5292,6 +5438,7 @@ button.aibs-avatar {
     .path-mod-aibranchedscenario .aibs-consequence.aibs-noscene .aibs-node-body,
     .aibs-consequence.aibs-noscene .aibs-node-body {
         align-items: start;
+        /* stylelint-disable-next-line csstree/validator */
         column-gap: clamp(18px, 2.2vw, 34px);
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -5452,8 +5599,14 @@ button.aibs-avatar {
 }
 
 @keyframes aibs-deckin {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: none; }
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5522,6 +5675,7 @@ button.aibs-avatar {
 /* Printing is the one time the whole debrief should be on one page. */
 @media print {
     .path-mod-aibranchedscenario .aibs-deckslide[hidden] {
+        /* stylelint-disable-next-line declaration-no-important */
         display: block !important;
     }
 
@@ -5546,6 +5700,7 @@ button.aibs-avatar {
 }
 
 .aibs-lessoncard-lead {
+    /* stylelint-disable-next-line time-min-milliseconds */
     animation-delay: .04s;
     background: none;
     margin-top: 4px;
@@ -5596,8 +5751,14 @@ button.aibs-avatar {
 }
 
 @keyframes aibs-cardin {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: none; }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5626,6 +5787,7 @@ button.aibs-avatar {
    screen stacks and is meant to scroll. */
 html.aibs-noscroll,
 body.aibs-noscroll {
+    /* stylelint-disable-next-line declaration-no-important */
     overflow: hidden !important;
 }
 
@@ -5697,6 +5859,7 @@ button.aibs-avatar:focus-visible {
     /* Stated rather than inherited, for the same reason as the wizard steps: a rule that
        changes one half of a colour pair and leaves the other to the site theme is a rule
        that works until it meets a theme. */
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-on-accent) !important;
     transform: scale(1.06);
 }
@@ -5711,9 +5874,13 @@ button.aibs-avatar:focus-visible {
    more specific than a class. */
 .aibs-btn:disabled,
 .aibs-iconbtn:disabled {
+    /* stylelint-disable-next-line declaration-no-important */
     background: var(--aibs-surface-alt) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     border-color: var(--aibs-border) !important;
+    /* stylelint-disable-next-line declaration-no-important */
     box-shadow: none !important;
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--aibs-muted) !important;
 }
 
@@ -5805,6 +5972,7 @@ button.aibs-avatar:focus-visible {
     /* Top-aligned like every other slide - it was centred for a while, and preview/topalign.mjs
        was right to call that back: a page that starts half way down is the fault this product
        has been asked to stop making, and the closing page is not an exception to it. */
+    /* stylelint-disable-next-line csstree/validator */
     row-gap: clamp(6px, .6vh, 10px);
 }
 
@@ -5817,6 +5985,7 @@ button.aibs-avatar:focus-visible {
 .aibs-endstats {
     align-items: stretch;
     display: grid;
+    /* stylelint-disable-next-line csstree/validator */
     gap: clamp(12px, 2.4vw, 32px);
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
@@ -5848,6 +6017,7 @@ button.aibs-avatar:focus-visible {
 
 /* The outcome pill may take two lines rather than forcing the row wider than the card. */
 .aibs-endstat-outcome {
+    /* stylelint-disable-next-line csstree/validator */
     text-wrap: balance;
     white-space: normal;
 }
@@ -5919,6 +6089,7 @@ button.aibs-avatar:focus-visible {
    set at heading size is a heading with a border round it, not a badge. */
 .aibs-endstat-outcome {
     font-size: var(--aibs-text-meta);
+    /* stylelint-disable-next-line csstree/validator */
     text-wrap: balance;
 }
 
@@ -7022,6 +7193,7 @@ button.aibs-avatar:focus-visible {
 .aibs-result {
     align-items: center;
     display: grid;
+    /* stylelint-disable-next-line csstree/validator */
     gap: clamp(18px, 3vw, 40px);
     grid-template-columns: auto minmax(0, 1fr);
     text-align: start;
@@ -7039,30 +7211,43 @@ button.aibs-avatar:focus-visible {
 .aibs-resultdial {
     align-items: center;
     aspect-ratio: 1;
-    background: conic-gradient(var(--aibs-accent) calc(var(--aibs-dial, 0) * 1%),
-        var(--aibs-border-soft) 0);
+    background:
+        conic-gradient(
+            var(--aibs-accent) calc(var(--aibs-dial, 0) * 1%),
+            var(--aibs-border-soft) 0
+        );
     border-radius: 50%;
     display: flex;
     justify-content: center;
+    /* stylelint-disable-next-line csstree/validator */
     width: clamp(116px, min(15vw, 20vh), 152px);
 }
 
 .aibs-deckend.aibs-tone-good .aibs-resultdial,
 .aibs-deckend.aibs-outcome-strong .aibs-resultdial {
-    background: conic-gradient(var(--aibs-positive) calc(var(--aibs-dial, 0) * 1%),
-        var(--aibs-border-soft) 0);
+    background:
+        conic-gradient(
+            var(--aibs-positive) calc(var(--aibs-dial, 0) * 1%),
+            var(--aibs-border-soft) 0
+        );
 }
 
 .aibs-deckend.aibs-tone-warn .aibs-resultdial,
 .aibs-deckend.aibs-outcome-mixed .aibs-resultdial {
-    background: conic-gradient(var(--aibs-warn) calc(var(--aibs-dial, 0) * 1%),
-        var(--aibs-border-soft) 0);
+    background:
+        conic-gradient(
+            var(--aibs-warn) calc(var(--aibs-dial, 0) * 1%),
+            var(--aibs-border-soft) 0
+        );
 }
 
 .aibs-deckend.aibs-tone-bad .aibs-resultdial,
 .aibs-deckend.aibs-outcome-highrisk .aibs-resultdial {
-    background: conic-gradient(var(--aibs-negative) calc(var(--aibs-dial, 0) * 1%),
-        var(--aibs-border-soft) 0);
+    background:
+        conic-gradient(
+            var(--aibs-negative) calc(var(--aibs-dial, 0) * 1%),
+            var(--aibs-border-soft) 0
+        );
 }
 
 /* The disc punched out of the middle, which is what turns a pie into a dial. */
@@ -7120,6 +7305,7 @@ button.aibs-avatar:focus-visible {
 
 .aibs-result-verdict {
     margin: 0;
+    /* stylelint-disable-next-line csstree/validator */
     text-wrap: balance;
 }
 
@@ -7644,8 +7830,13 @@ button.aibs-avatar:focus-visible {
 }
 
 @keyframes aibs-workpulse {
-    0%, 100% { box-shadow: 0 0 0 0 var(--aibs-accent-soft); }
-    50% { box-shadow: 0 0 0 5px var(--aibs-accent-soft); }
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--aibs-accent-soft);
+    }
+    50% {
+        box-shadow: 0 0 0 5px var(--aibs-accent-soft);
+    }
 }
 
 .aibs-worktrack-name {
@@ -7687,8 +7878,12 @@ button.aibs-avatar:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .aibs-worktrack-doing .aibs-worktrack-mark { animation: none; }
-    .aibs-worktrack-fill { transition: none; }
+    .aibs-worktrack-doing .aibs-worktrack-mark {
+        animation: none;
+    }
+    .aibs-worktrack-fill {
+        transition: none;
+    }
 }
 
 /* The spinner is hidden once the bar appears, and hidden means gone rather than an empty

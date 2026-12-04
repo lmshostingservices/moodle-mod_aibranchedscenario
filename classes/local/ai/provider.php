@@ -112,6 +112,7 @@ interface provider {
      *
      * @param string $prompt Scene description.
      * @param string $style One of the plugin's image styles.
+     * @param string $scenetitle
      * @return array Keys: data (raw binary), mimetype (string).
      * @throws generation_exception
      */

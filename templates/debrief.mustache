@@ -180,15 +180,15 @@
                         <li class="aibs-option aibs-script-item {{signalclass}} {{#chosen}}aibs-is-chosen{{/chosen}}"
                             data-region="readable" data-audio="{{audiourl}}">
                             <span class="aibs-option-letter" aria-hidden="true">{{letter}}</span>
-                            <span class="aibs-script-body">
+                            <div class="aibs-script-body">
                                 <span class="aibs-h4 aibs-option-text">{{text}}</span>
                                 {{#chosen}}
                                     <span class="aibs-option-badge">
                                         {{#str}} youroption, mod_aibranchedscenario {{/str}}</span>
                                 {{/chosen}}
-                                <span class="aibs-prose aibs-prose-small">
-                                    {{#noteparas}}<p>{{.}}</p>{{/noteparas}}</span>
-                            </span>
+                                <div class="aibs-prose aibs-prose-small">
+                                    {{#noteparas}}<p>{{.}}</p>{{/noteparas}}</div>
+                            </div>
                         </li>
                     {{/options}}
                 </ul>

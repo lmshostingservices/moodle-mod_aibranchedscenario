@@ -262,6 +262,7 @@ class Wizard {
      * @param {HTMLElement} element The activated element.
      * @returns {void}
      */
+    // eslint-disable-next-line complexity
     handle(action, element) {
         switch (action) {
             case 'topup':
@@ -657,6 +658,7 @@ class Wizard {
     /**
      * Leave the start screen and show the steps.
      *
+     * @param {*} step
      * @returns {void}
      */
     begin(step) {
@@ -902,6 +904,7 @@ class Wizard {
      * in the way when Other is not the answer.
      *
      * @param {HTMLElement} group The option group.
+     * @param {*} focus
      * @returns {void}
      */
     syncOther(group, focus) {
@@ -1424,6 +1427,7 @@ class Wizard {
      *
      * @param {String} field The field the suggestion is for.
      * @param {Object} response The web service response.
+     * @param {*} replace
      * @returns {void}
      */
     applySuggestion(field, response, replace) {
@@ -1877,6 +1881,7 @@ class Wizard {
             },
             {
                 text: media,
+                // eslint-disable-next-line no-nested-ternary
                 state: phase === 'media' ? 'doing' : (phase === 'writing' ? 'todo' : 'done'),
             },
         ];

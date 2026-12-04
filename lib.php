@@ -39,7 +39,6 @@ use mod_aibranchedscenario\local\scenario_manager;
  * against could be deleted underneath it - leaving every grade in every one of those
  * activities pointing at nothing.
  *
- * @param int $scenarioid Instance id, or 0 for any instance.
  * @param int $scaleid The scale.
  * @return bool
  */

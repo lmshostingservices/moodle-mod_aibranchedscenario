@@ -238,7 +238,7 @@ class import_definition extends external_api {
                 0
             ),
             'problems'  => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Validation problems when the import was rejected'
             ),
         ]);

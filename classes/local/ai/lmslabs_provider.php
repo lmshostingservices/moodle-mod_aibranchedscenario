@@ -1259,6 +1259,7 @@ class lmslabs_provider implements provider {
      *
      * @param string $prompt Scene description.
      * @param string $style One of the plugin's image styles.
+     * @param string $scenetitle
      * @return array Keys: data, mimetype.
      */
     public function generate_image(string $prompt, string $style, string $scenetitle = ''): array {
