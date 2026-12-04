@@ -22,8 +22,7 @@ Feature: A learner can play a published branching scenario
   Scenario: A learner works through every decision and reaches the debrief
     Given I am on the "Handling a hazard report" "aibranchedscenario activity" page logged in as student1
     And I should see "The vibrating machine"
-    When I click on "Next" "button" in the "[data-region='brief']" "css_element"
-    Then I should see "1 of 3"
+    And I should see "1 of 3"
     When I click on "Next" "button" in the "[data-region='brief']" "css_element"
     Then I should see "2 of 3"
     And I should see "Report faults before the next shift"
@@ -47,11 +46,13 @@ Feature: A learner can play a published branching scenario
 
     When I click on "Stop the line and log the fault now." "button"
     And I click on "Continue" "button"
-    Then I should see "The night shift supervisor arrives for handover."
+    Then I should see "The log is open and the night shift lead is waiting for the summary."
 
     When I click on "Stop the line and log the fault now." "button"
     And I click on "Continue" "button"
-    And I click on "Stop the line and log the fault now." "button"
+    Then I should see "The night shift supervisor arrives for handover."
+
+    When I click on "Stop the line and log the fault now." "button"
     And I click on "See how it ended" "button"
     Then I should see "The fault is fixed before anyone is hurt"
     When I click on "Next" "button" in the "[data-region='debrief']" "css_element"
@@ -59,9 +60,8 @@ Feature: A learner can play a published branching scenario
 
   Scenario: A learner who takes the poor option every time reaches the high risk ending
     Given I am on the "Handling a hazard report" "aibranchedscenario activity" page logged in as student1
+    Then I should see "1 of 3"
     When I click on "Next" "button" in the "[data-region='brief']" "css_element"
-    And I should see "1 of 3"
-    And I click on "Next" "button" in the "[data-region='brief']" "css_element"
     And I should see "2 of 3"
     And I click on "Next" "button" in the "[data-region='brief']" "css_element"
     And I should see "3 of 3"
