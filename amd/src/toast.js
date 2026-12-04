@@ -119,7 +119,7 @@ export const show = (message, type) => {
 
     const body = document.createElement('span');
     body.className = 'aibs-toast-text';
-    // textContent, so a message carrying a scenario title can never carry markup with it.
+    // TextContent, so a message carrying a scenario title can never carry markup with it.
     body.textContent = text;
 
     toast.appendChild(icon);

@@ -89,6 +89,7 @@ class attempt_manager {
      * Build the manager for an activity instance, using its current published revision.
      *
      * @param stdClass $scenario Activity instance record.
+     * @param int $tier
      * @return self
      */
     public static function for_scenario(stdClass $scenario, int $tier = 1): self {
@@ -589,6 +590,7 @@ class attempt_manager {
      * @param string $target Declared target.
      * @param stdClass $attempt Attempt record with current skill totals.
      * @param array $state Decoded attempt state.
+     * @param array|null $from
      * @return string Node id.
      */
     protected function resolve_target(

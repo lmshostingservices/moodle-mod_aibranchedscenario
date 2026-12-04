@@ -163,11 +163,11 @@ class start_attempt extends external_api {
                 new external_single_structure([
                     'seq'        => new external_value(PARAM_INT, 'Decision number'),
                     'nodetitle'  => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'The decision point'
                     ),
                     'choicetext' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'What the learner chose'
                     ),
                     'signal'     => new external_value(PARAM_ALPHA, 'How the choice was judged'),

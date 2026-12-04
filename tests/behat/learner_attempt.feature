@@ -22,9 +22,15 @@ Feature: A learner can play a published branching scenario
   Scenario: A learner works through every decision and reaches the debrief
     Given I am on the "Handling a hazard report" "aibranchedscenario activity" page logged in as student1
     And I should see "The vibrating machine"
+    And I should see "1 of 3"
+    When I click on "Next" "button" in the "[data-region='brief']" "css_element"
+    Then I should see "2 of 3"
     And I should see "Report faults before the next shift"
+    When I click on "Next" "button" in the "[data-region='brief']" "css_element"
+    Then I should see "3 of 3"
+    And I should see "Begin the scenario"
 
-    When I click on "Begin the scenario" "button"
+    When I click on "Start" "button" in the "[data-region='brief']" "css_element"
     Then I should see "Sam waves you over to the shaking packer."
 
     When I click on "Stop the line and log the fault now." "button"
@@ -40,19 +46,28 @@ Feature: A learner can play a published branching scenario
 
     When I click on "Stop the line and log the fault now." "button"
     And I click on "Continue" "button"
+    Then I should see "The log is open and the night shift lead is waiting for the summary."
+
+    When I click on "Stop the line and log the fault now." "button"
+    And I click on "Continue" "button"
     Then I should see "The night shift supervisor arrives for handover."
 
     When I click on "Stop the line and log the fault now." "button"
     And I click on "See how it ended" "button"
     Then I should see "The fault is fixed before anyone is hurt"
-    And I should see "How you handled it"
-    And I should see "Your decisions"
-    And I should see "Write it down"
+    When I click on "Next" "button" in the "[data-region='debrief']" "css_element"
+    Then I should see "How you handled it"
 
   Scenario: A learner who takes the poor option every time reaches the high risk ending
     Given I am on the "Handling a hazard report" "aibranchedscenario activity" page logged in as student1
-
-    When I click on "Begin the scenario" "button"
+    Then I should see "1 of 3"
+    When I click on "Next" "button" in the "[data-region='brief']" "css_element"
+    And I should see "2 of 3"
+    And I click on "Next" "button" in the "[data-region='brief']" "css_element"
+    And I should see "3 of 3"
+    And I click on "Start" "button" in the "[data-region='brief']" "css_element"
+    And I click on "Leave it for the next shift to deal with." "button"
+    And I click on "Continue" "button"
     And I click on "Leave it for the next shift to deal with." "button"
     And I click on "Continue" "button"
     And I click on "Leave it for the next shift to deal with." "button"

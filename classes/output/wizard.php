@@ -85,6 +85,7 @@ class wizard implements \renderable, \templatable {
      * The setting pickers, each tagged with the industries it belongs to.
      *
      * @param string $selected The chosen setting.
+     * @param string $industry
      * @return array Template context.
      */
     protected function settings_options(string $selected, string $industry = ''): array {

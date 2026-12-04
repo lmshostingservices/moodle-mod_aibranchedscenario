@@ -147,6 +147,8 @@ class scenario_manager {
      * @param stdClass $scenario Activity instance record.
      * @param array $definition Raw definition.
      * @param array|null $generationmeta Non-secret metadata about how it was produced.
+     * @param bool $strictshape
+     * @param int $tier
      * @return array The validated definition as stored.
      */
     public static function save_definition(
@@ -210,6 +212,7 @@ class scenario_manager {
      * mistake can redo, and cannot dig further back than that.
      *
      * @param stdClass $scenario Activity instance.
+     * @param int $tier
      * @return bool True when something was restored.
      */
     public static function restore_previous(stdClass $scenario, int $tier = 1): bool {
@@ -271,6 +274,7 @@ class scenario_manager {
      *
      * @param stdClass $scenario Activity instance record.
      * @param int $userid Publishing user.
+     * @param int $tier
      * @return stdClass The new revision record.
      */
     public static function publish(stdClass $scenario, int $userid, int $tier = 1): stdClass {
@@ -343,6 +347,7 @@ class scenario_manager {
      * finished attempts stay interpretable.
      *
      * @param stdClass $scenario Activity instance record.
+     * @param int $tier
      * @return void
      */
     public static function unpublish(stdClass $scenario, int $tier = 1): void {
@@ -374,6 +379,7 @@ class scenario_manager {
      * Get the currently published revision, or null.
      *
      * @param stdClass $scenario Activity instance record.
+     * @param int $tier
      * @return stdClass|null
      */
     public static function get_current_revision(stdClass $scenario, int $tier = 1): ?stdClass {
@@ -395,6 +401,7 @@ class scenario_manager {
      * Whether the activity is ready for learners.
      *
      * @param stdClass $scenario Activity instance record.
+     * @param int $tier
      * @return bool
      */
     public static function is_playable(stdClass $scenario, int $tier = 1): bool {

@@ -44,6 +44,7 @@ class validator {
      * Validate and normalise a scenario definition supplied as an array.
      *
      * @param array $raw Decoded scenario definition.
+     * @param bool $strictshape
      * @return array Normalised scenario definition.
      * @throws validation_exception when the definition cannot be made valid.
      */
@@ -296,7 +297,7 @@ class validator {
      * Test whether a definition is valid without throwing.
      *
      * @param array $raw Decoded scenario definition.
-     * @param string[] $problems Receives the list of problems found.
+     * @param array|null $problems Receives the list of problems found.
      * @return array|null Normalised definition, or null when invalid.
      */
     public static function try_validate(array $raw, ?array &$problems = null): ?array {
@@ -978,7 +979,8 @@ class validator {
      * Normalise the node list.
      *
      * @param mixed $raw Raw node list.
-     * @param string[] $principleids Valid principle identifiers.
+     * @param array $principleids Valid principle identifiers.
+     * @param array $voices
      * @return array
      */
     protected function normalise_nodes($raw, array $principleids, array $voices = []): array {
@@ -1139,7 +1141,9 @@ class validator {
      *
      * @param array $raw Raw node.
      * @param string $id Validated node id.
-     * @param string[] $principleids Valid principle identifiers.
+     * @param array $principleids Valid principle identifiers.
+     * @param array $voices
+     * @param array $taken
      * @return array
      */
     protected function normalise_node(

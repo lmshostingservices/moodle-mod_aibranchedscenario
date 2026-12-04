@@ -199,6 +199,7 @@ class helper {
      * @param array $node Normalised node.
      * @param stdClass $attempt Attempt record, used to select the crisis variant.
      * @param array $mediaurls Node id to media URL maps, keyed 'scene' and 'narration'.
+     * @param array $state
      * @return array
      */
     public static function node_payload(
@@ -405,24 +406,24 @@ class helper {
         return new external_single_structure([
             'kind'      => new external_value(PARAM_ALPHA, 'Which kind of document it is'),
             'kindlabel' => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'That kind, in the site language'
             ),
             'title'     => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'The document heading'
             ),
             'subtitle'  => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'A reference or a line under the heading'
             ),
             'fields'    => new external_multiple_structure(new external_single_structure([
                 'label'   => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Field name'
                 ),
                 'value'   => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'What it says'
                 ),
                 'flagged' => new external_value(PARAM_BOOL, 'Whether this is the line that is wrong'),
@@ -430,13 +431,13 @@ class helper {
             'hasfields' => new external_value(PARAM_BOOL, 'Whether there are any'),
             'lines'     => new external_multiple_structure(new external_single_structure([
                 'text' => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'One body line'
                 ),
             ]), 'Body lines'),
             'haslines'  => new external_value(PARAM_BOOL, 'Whether there are any'),
             'footer'    => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'A signature line or a note at the bottom'
             ),
         ], 'The document in the learner\'s hands');
@@ -450,7 +451,7 @@ class helper {
     public static function marks_structure(): external_multiple_structure {
         return new external_multiple_structure(new external_single_structure([
             'label' => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'What the tag says'
             ),
             'tone'  => new external_value(PARAM_ALPHA, 'neutral, caution, danger or resolved'),
@@ -522,19 +523,19 @@ class helper {
             new external_single_structure([
                 'seq'         => new external_value(PARAM_INT, 'Its position, one based'),
                 'nodetitle'   => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Title of the decision'
                 ),
                 'principle'   => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'The principle it tested, or empty'
                 ),
                 'challenge'   => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'The question that was put'
                 ),
                 'choicetext'  => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'The option the learner took'
                 ),
                 'signal'      => new external_value(PARAM_ALPHA, 'Signal of the option taken'),
@@ -543,18 +544,18 @@ class helper {
                 'options'     => new external_multiple_structure(
                     new external_single_structure([
                         'letter'     => new external_value(
-                            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                            PARAM_RAW,
                             'A, B or C'
                         ),
                         'text'       => new external_value(
-                            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                            PARAM_RAW,
                             'The option'
                         ),
                         'signal'     => new external_value(PARAM_ALPHA, 'positive, neutral or negative'),
                         'signalclass' => new external_value(PARAM_NOTAGS, 'CSS modifier for that signal'),
                         'chosen'     => new external_value(PARAM_BOOL, 'Whether this is the one taken'),
                         'principle'  => new external_value(
-                            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                            PARAM_RAW,
                             'The principle it tests, or empty'
                         ),
                         'noteparas'  => self::paragraphs_structure(
@@ -580,7 +581,7 @@ class helper {
     public static function paragraphs_structure(string $description): external_multiple_structure {
         return new external_multiple_structure(
             new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'A paragraph'
             ),
             $description
@@ -597,21 +598,21 @@ class helper {
             'id'            => new external_value(PARAM_ALPHANUMEXT, 'Node identifier'),
             'type'          => new external_value(PARAM_ALPHA, 'Node type'),
             'title'         => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Short node title'
             ),
             'stage'         => new external_value(PARAM_INT, 'Narrative stage number'),
             'situation'     => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Situation text'
             ),
             'situationparas' => self::paragraphs_structure('Situation rendered as plain text; escape before use as HTML'),
             'speech'        => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'What a character says'
             ),
             'challenge'     => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'The direct question put to the learner'
             ),
             'challengeisquestion' => new external_value(
@@ -625,19 +626,19 @@ class helper {
             'crisis'        => new external_value(PARAM_BOOL, 'Whether the crisis variant is showing'),
             'outcome'       => new external_value(PARAM_ALPHA, 'Outcome band for terminal nodes'),
             'summary'       => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Outcome summary text'
             ),
             'summaryparas'   => self::paragraphs_structure('Outcome summary as plain text; escape before use as HTML'),
             'imageurl'      => new external_value(PARAM_URL, 'Scene image URL, or empty'),
             'imagealt'      => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Scene image alternative text'
             ),
             'audiourl'      => new external_value(PARAM_URL, 'Narration audio URL, or empty'),
             'speechurl'     => new external_value(PARAM_URL, 'The speaker\'s own line, or empty'),
             'speaker'       => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Who says the spoken line, or empty'
             ),
             'iscontinue'    => new external_value(
@@ -649,7 +650,7 @@ class helper {
                     'id'     => new external_value(PARAM_ALPHANUMEXT, 'Choice identifier'),
                     'letter' => new external_value(PARAM_ALPHA, 'Display letter'),
                     'text'   => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'Choice text'
                     ),
                     'hashotspot' => new external_value(PARAM_BOOL, 'Whether it is in the picture'),
@@ -737,32 +738,32 @@ class helper {
     public static function source_structure(): external_single_structure {
         return new external_single_structure([
         'brief'            => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Quick start brief',
             VALUE_DEFAULT,
             ''
         ),
         'sourcecontent'    => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Pasted source content',
             VALUE_DEFAULT,
             ''
         ),
         'title'            => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Scenario title',
             VALUE_DEFAULT,
             ''
         ),
         'industry'         => new external_value(PARAM_ALPHANUMEXT, 'Subject domain', VALUE_DEFAULT, 'training'),
         'industryother'    => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Industry when Other is chosen',
             VALUE_DEFAULT,
             ''
         ),
         'audience'         => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Intended audience',
             VALUE_DEFAULT,
             ''
@@ -774,7 +775,7 @@ class helper {
             'trainingroom'
         ),
         'settingother'     => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Setting when Other is chosen',
             VALUE_DEFAULT,
             ''
@@ -786,13 +787,13 @@ class helper {
             'tension'
         ),
         'openingsituation' => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Opening situation',
             VALUE_DEFAULT,
             ''
         ),
         'centralproblem'   => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Central problem',
             VALUE_DEFAULT,
             ''
@@ -824,13 +825,13 @@ class helper {
             []
         ),
         'topicown'         => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'A situation the teacher wrote themselves',
             VALUE_DEFAULT,
             ''
         ),
         'participantrole'  => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'The role the learner plays',
             VALUE_DEFAULT,
             ''
@@ -838,23 +839,23 @@ class helper {
         'characters'       => new external_multiple_structure(
             new external_single_structure([
                 'name'       => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Character name'
                 ),
                 'role'       => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Character role',
                     VALUE_DEFAULT,
                     ''
                 ),
                 'trait'      => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Defining trait',
                     VALUE_DEFAULT,
                     ''
                 ),
                 'appearance' => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Appearance notes',
                     VALUE_DEFAULT,
                     ''
@@ -868,11 +869,11 @@ class helper {
         'principles'       => new external_multiple_structure(
             new external_single_structure([
                 'title'   => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Principle title'
                 ),
                 'summary' => new external_value(
-                    PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                    PARAM_RAW,
                     'Principle summary',
                     VALUE_DEFAULT,
                     ''
@@ -921,7 +922,7 @@ class helper {
             'cinematic'
         ),
         'imageprompt'      => new external_value(
-            PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+            PARAM_RAW,
             'Extra image direction',
             VALUE_DEFAULT,
             ''
@@ -1149,11 +1150,11 @@ class helper {
             'attemptno'    => new external_value(PARAM_INT, 'Attempt number'),
             'outcome'      => new external_value(PARAM_ALPHA, 'Outcome band reached'),
             'outcomelabel' => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Translated outcome band label'
             ),
             'outcometitle' => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Title of the outcome node'
             ),
             'outcomeaudiourl' => new external_value(PARAM_URL, 'Narration for the ending, or empty'),
@@ -1166,11 +1167,11 @@ class helper {
                 new external_single_structure([
                     'skill' => new external_value(PARAM_ALPHA, 'Skill key'),
                     'label' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'Translated skill label'
                     ),
                     'description' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'What the skill measures'
                     ),
                     'value' => new external_value(PARAM_FLOAT, 'Normalised value between 0 and 1'),
@@ -1187,11 +1188,11 @@ class helper {
                     'id'     => new external_value(PARAM_ALPHANUMEXT, 'Which achievement'),
                     'hidden' => new external_value(PARAM_BOOL, 'Whether it was never advertised'),
                     'title'  => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'What it is called'
                     ),
                     'detail' => new external_value(
-                        PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                        PARAM_RAW,
                         'What the learner actually did'
                     ),
                 ]),

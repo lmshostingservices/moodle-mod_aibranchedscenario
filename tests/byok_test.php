@@ -122,6 +122,13 @@ final class byok_test extends \advanced_testcase {
         };
     }
 
+    /**
+     * Routes follow the licence and the source of each kind.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_routes_follow_the_licence_and_the_source_of_each_kind(): void {
         $this->assertTrue(byok::handles('/api/aibranchedscenario/generate'));
         $this->assertTrue(byok::handles('/api/aibranchedscenario/suggest'));
@@ -135,6 +142,13 @@ final class byok_test extends \advanced_testcase {
         $this->assertSame(0, lmslabs_provider::standard_budget('populate'));
     }
 
+    /**
+     * Scenario is written on own ai and passes the plugin validator.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_scenario_is_written_on_own_ai_and_passes_the_plugin_validator(): void {
         $this->answers[] = $this->tool(function (array $schema) {
             return mod_aibranchedscenario_byok_prose($schema);
@@ -162,6 +176,13 @@ final class byok_test extends \advanced_testcase {
         $this->assertStringContainsString("SOURCE MATERIAL:\nEvery personal danger lock", $prompt);
     }
 
+    /**
+     * Verdict wording gets one repair call.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_verdict_wording_gets_one_repair_call(): void {
         $this->answers[] = $this->tool(function (array $schema) {
             $prose = mod_aibranchedscenario_byok_prose($schema);
@@ -184,6 +205,13 @@ final class byok_test extends \advanced_testcase {
         $this->assertStringContainsString('The crew has arrived early', json_encode($result['scenario']));
     }
 
+    /**
+     * A refused scenario names the stage and charges nothing.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_a_refused_scenario_names_the_stage_and_charges_nothing(): void {
         $this->answers[] = $this->tool(function (array $schema) {
             $prose = mod_aibranchedscenario_byok_prose($schema);
@@ -208,6 +236,13 @@ final class byok_test extends \advanced_testcase {
         }
     }
 
+    /**
+     * Wizard fill and field suggestion.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_wizard_fill_and_field_suggestion(): void {
         $this->answers[] = $this->tool(function () {
             return ['title' => 'Handover at the crusher', 'introduction' => 'You hand the plant over to the day crew.',
@@ -232,6 +267,13 @@ final class byok_test extends \advanced_testcase {
         );
     }
 
+    /**
+     * Pictures and narration on own keys.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_pictures_and_narration_on_own_keys(): void {
         set_config('src_image', 'ownkey', 'local_aiconfig');
         set_config('src_voice', 'ownkey', 'local_aiconfig');
@@ -254,6 +296,13 @@ final class byok_test extends \advanced_testcase {
         $this->assertSame(0, $provider->get_last_meta()['creditsused']);
     }
 
+    /**
+     * Work on own ai is not priced in credits.
+     *
+     * @covers \mod_aibranchedscenario\local\ai\byok
+     * @covers \mod_aibranchedscenario\local\ai\scenario_engine
+     * @covers \mod_aibranchedscenario\local\ai\lmslabs_provider
+     */
     public function test_work_on_own_ai_is_not_priced_in_credits(): void {
         $units = schema::price_for_units(13, 8, 40);
         $this->assertSame(0, $units['nodecost']);

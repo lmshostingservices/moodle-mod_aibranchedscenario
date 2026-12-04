@@ -332,6 +332,7 @@ class Player {
      * @param {HTMLElement} element The element that was activated.
      * @returns {void}
      */
+    // eslint-disable-next-line complexity
     handle(action, element) {
         if (this.busy && action !== 'mute' && action !== 'print' && action !== 'speak'
                 && action !== 'fullscreen') {
@@ -670,10 +671,12 @@ class Player {
             // what happened. The wording spells the direction out rather than leaving a bare
             // signed number to be read as a score.
             const inverted = key === 'tension';
+            // eslint-disable-next-line no-nested-ternary
             const good = change === 0 ? false : (inverted ? change < 0 : change > 0);
             const size = Math.abs(change);
             let wording = this.strings.deltasame;
             if (change !== 0) {
+                // eslint-disable-next-line no-nested-ternary
                 wording = inverted
                     ? (change < 0 ? this.strings.deltareduced : this.strings.deltaraised)
                     : (change > 0 ? this.strings.deltaup : this.strings.deltadown);
@@ -1264,6 +1267,7 @@ class Player {
         if (this.frameMeasured) {
             this.root.classList.toggle('aibs-no-frame', !this.frameHeight);
             this.root.style.setProperty('--aibs-slide-max', this.frameHeight + 'px');
+            // eslint-disable-next-line consistent-return
             return Boolean(this.frameHeight);
         }
 
@@ -1280,6 +1284,7 @@ class Player {
             this.frameMeasured = true;
             this.frameHeight = 0;
         }
+        // eslint-disable-next-line consistent-return
         return framed;
     }
 
@@ -1360,6 +1365,7 @@ class Player {
         for (let guard = 0; guard < 12; guard++) {
             const y = Math.min(Math.round(band) + 2, Math.round(ceiling));
             const before = band;
+            // eslint-disable-next-line no-loop-func
             [left + span * 0.5, left + span * 0.1, right - span * 0.1].forEach((x) => {
                 let found;
                 try {
@@ -1756,6 +1762,7 @@ class Player {
     /**
      * Animate the debrief skill bars from zero to their value.
      *
+     * @param {*} scope
      * @returns {void}
      */
     animateSkillBars(scope) {
@@ -1868,10 +1875,10 @@ class Player {
             piece.style.width = wide + 'px';
             piece.style.setProperty(
                 '--aibs-spin',
-                (Math.random() < .5 ? -1 : 1) * (180 + Math.round(Math.random() * 540)) + 'deg'
+                (Math.random() < 0.5 ? -1 : 1) * (180 + Math.round(Math.random() * 540)) + 'deg'
             );
-            piece.style.setProperty('--aibs-fall', Math.round(distance * (1.05 + Math.random() * .25)) + 'px');
-            piece.style.setProperty('--aibs-drift', (Math.round((Math.random() - .5) * 120)) + 'px');
+            piece.style.setProperty('--aibs-fall', Math.round(distance * (1.05 + Math.random() * 0.25)) + 'px');
+            piece.style.setProperty('--aibs-drift', (Math.round((Math.random() - 0.5) * 120)) + 'px');
             piece.style.animationDelay = (Math.random() * 1.1).toFixed(2) + 's';
             piece.style.animationDuration = (2.2 + (Math.random() * 1.6)).toFixed(2) + 's';
             layer.appendChild(piece);
@@ -3000,6 +3007,7 @@ class Player {
      * @param {HTMLElement} button The toggle button.
      * @returns {void}
      */
+    // eslint-disable-next-line no-unused-vars
     toggleMute(button) {
         // When the browser blocked playback, this press is the gesture it was waiting
         // for, so the control plays rather than mutes. Anything else would ask the

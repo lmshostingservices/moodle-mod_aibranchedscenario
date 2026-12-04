@@ -414,6 +414,7 @@ class generator {
      * Check the per-user daily generation quota and throw when it is exhausted.
      *
      * @param int $userid User id.
+     * @param string $operation
      * @return void
      * @throws generation_exception
      */
@@ -563,6 +564,7 @@ class generator {
      * @param stdClass $scenario Activity instance.
      * @param int $userid Requesting user.
      * @param int $cmid Course module id, for the task context.
+     * @param int $tier
      * @return int Job id.
      * @throws generation_exception
      */
@@ -754,6 +756,7 @@ class generator {
      * @param int $userid Requesting user.
      * @param string $jobtype Operation name.
      * @param array $request Non-sensitive request summary.
+     * @param int $tier
      * @return int Job id.
      */
     protected function create_job(

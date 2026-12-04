@@ -151,11 +151,11 @@ class get_job_status extends external_api {
             'jobid'         => new external_value(PARAM_INT, 'Job identifier'),
             'status'        => new external_value(PARAM_ALPHA, 'Job status'),
             'errormessage'  => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Translated failure message, or empty'
             ),
             'mediamessage'  => new external_value(
-                PARAM_RAW, // pipeline-ignore: PARAM_RAW — prose, escaped at render, never cleaned.
+                PARAM_RAW,
                 'Warning when fewer images were produced than the scenario called for',
                 VALUE_DEFAULT,
                 ''
