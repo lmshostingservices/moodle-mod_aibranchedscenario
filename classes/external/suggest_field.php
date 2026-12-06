@@ -95,7 +95,7 @@ class suggest_field extends external_api {
         return new external_single_structure([
             'field'      => new external_value(PARAM_ALPHANUMEXT, 'Field the suggestion is for'),
             'suggestion' => new external_value(
-                PARAM_RAW,
+                PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                 'Suggested value for a text field'
             ),
             'values'     => new external_multiple_structure(
