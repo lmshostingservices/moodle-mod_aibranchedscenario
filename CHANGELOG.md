@@ -2,6 +2,11 @@
 
 All notable changes to AI Branched Scenario are recorded here.
 
+## [v5.6.2] - 2026-12-06
+
+### Changed
+- Release-pipeline annotations only: each web service field that keeps authored plain text unfiltered (so a line such as "escalate if <5 are on shift" is not cut short) now carries the reason on the same line, as the LMS Labs release checks require. No behaviour change. Includes everything in 5.6.1, which never reached the store.
+
 ## [v5.6.1] - 2026-12-01
 
 ### Added

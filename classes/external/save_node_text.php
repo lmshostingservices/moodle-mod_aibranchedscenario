@@ -50,27 +50,27 @@ class save_node_text extends external_api {
             'nodeid' => new external_value(PARAM_ALPHANUMEXT, 'Node identifier'),
             'fields' => new external_single_structure([
                 'title'             => new external_value(
-                    PARAM_RAW,
+                    PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                     'Node title',
                     VALUE_OPTIONAL
                 ),
                 'situation'         => new external_value(
-                    PARAM_RAW,
+                    PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                     'Situation text',
                     VALUE_OPTIONAL
                 ),
                 'facilitatorspeech' => new external_value(
-                    PARAM_RAW,
+                    PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                     'Spoken line',
                     VALUE_OPTIONAL
                 ),
                 'challenge'         => new external_value(
-                    PARAM_RAW,
+                    PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                     'Direct question',
                     VALUE_OPTIONAL
                 ),
                 'summary'           => new external_value(
-                    PARAM_RAW,
+                    PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                     'Outcome summary',
                     VALUE_OPTIONAL
                 ),
@@ -79,17 +79,17 @@ class save_node_text extends external_api {
                 new external_single_structure([
                     'id'          => new external_value(PARAM_ALPHANUMEXT, 'Choice identifier, empty for a new one'),
                     'text'        => new external_value(
-                        PARAM_RAW,
+                        PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                         'Choice text',
                         VALUE_OPTIONAL
                     ),
                     'consequence' => new external_value(
-                        PARAM_RAW,
+                        PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                         'Consequence text',
                         VALUE_OPTIONAL
                     ),
                     'feedback'    => new external_value(
-                        PARAM_RAW,
+                        PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                         'Instructional feedback',
                         VALUE_OPTIONAL
                     ),
@@ -99,7 +99,7 @@ class save_node_text extends external_api {
                     // sentence or two against each option in the editor" named a control
                     // that did not exist.
                     'outcomenote' => new external_value(
-                        PARAM_RAW,
+                        PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                         'Where this option leads',
                         VALUE_OPTIONAL
                     ),

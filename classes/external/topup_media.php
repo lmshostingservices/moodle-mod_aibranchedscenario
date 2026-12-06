@@ -228,7 +228,7 @@ class topup_media extends external_api {
                 new external_single_structure([
                     'key'  => new external_value(PARAM_ALPHANUMEXT, 'The image key'),
                     'what' => new external_value(
-                        PARAM_RAW,
+                        PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                         'What it should illustrate'
                     ),
                 ]),
@@ -256,7 +256,7 @@ class topup_media extends external_api {
             'made'   => new external_value(PARAM_INT, 'Pictures that reached the revision'),
             'wanted' => new external_value(PARAM_INT, 'Pictures this run was asked for'),
             'note'   => new external_value(
-                PARAM_RAW,
+                PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                 'Why a run fell short, or empty'
             ),
         ]);

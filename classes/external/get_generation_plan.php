@@ -212,7 +212,7 @@ class get_generation_plan extends external_api {
             'decisions'     => new external_value(PARAM_INT, 'Decision points the scenario will contain'),
             'scenes'        => new external_value(PARAM_INT, 'Scenes the scenario will contain'),
             'price'         => new external_value(
-                PARAM_RAW,
+                PARAM_RAW, // Pipeline-ignore: PARAM_RAW — plain text, escaped on output.
                 'What this scenario costs, formatted'
             ),
             'pricetotal'    => new external_value(PARAM_INT, 'What this scenario costs, in credits'),
