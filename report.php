@@ -438,7 +438,7 @@ if ($view === 'cohort') {
     exit;
 }
 
-$userfields = \core_user\fields::for_name()->get_sql('u', false, '', '', false);
+$userfields = \core_user\fields::for_name()->get_sql('u', false, '', '', true);
 $sql = "SELECT a.id, a.userid, a.tier, a.attemptno, a.status, a.score, a.outcome, a.engagement, a.trust,
                a.tension, a.timestarted, a.timefinished {$userfields->selects}
           FROM {aibranchedscenario_attempts} a
