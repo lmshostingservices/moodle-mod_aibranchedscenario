@@ -2,6 +2,15 @@
 
 All notable changes to AI Branched Scenario are recorded here.
 
+## [v5.6.3] - 2026-12-08
+
+### Fixed
+- The teacher's attempts report no longer fails with "Error reading from database". The learner name columns were joined to the attempt columns without a comma, so the report could not open once anyone had attempted the scenario.
+
+### Changed
+- Internal review notes are no longer shipped in the plugin package.
+- README: summary and description sections, current version and supported Moodle versions.
+
 ## [v5.6.2] - 2026-12-06
 
 ### Changed

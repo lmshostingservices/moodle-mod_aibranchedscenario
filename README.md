@@ -5,11 +5,19 @@ branching scenario. Learners take a role inside a situation, make decisions that
 change what happens next, live with the consequences, and finish with a debrief
 that connects the experience back to the source material.
 
+## Summary
+
+Turn pasted source content into a realistic branching scenario: learners make decisions, live with the consequences and finish with a debrief.
+
+## Description
+
+AI Branched Scenario is an activity module. A teacher pastes source material and the LMS Labs AI service writes a scenario with scenes, choices, consequences and an optional picture and narration for each scene. The teacher reviews and edits the draft, then publishes it. Learners play it, decisions move three meters (engagement, trust, tension), and a debrief links the outcome back to the source. Teachers see attempts and a breakdown of every decision.
+
 - **Component:** `mod_aibranchedscenario`
 - **Installation folder:** `mod/aibranchedscenario`
-- **Release:** 5.5.1
-- **Numeric version:** 2026101500
-- **Supported Moodle versions:** 4.4 to 5.2 (`$plugin->requires = 2024042200`)
+- **Release:** 5.6.3
+- **Numeric version:** 2026120800
+- **Supported Moodle versions:** 4.4 to 5.3 (`$plugin->requires = 2024042200`)
 - **Licence:** GNU GPL v3 or later
 
 ## What it produces
@@ -186,8 +194,7 @@ live regions, colour is never the only signal, and the whole interface honours
 - JavaScript source lives in `amd/src`; built artefacts in `amd/build` must be
   regenerated with the project's AMD build script after any source change.
 - `.github/workflows/ci.yml` runs moodle-plugin-ci.
-- `docs/LMS_LABS_ROUTE_CONTRACT.md` specifies the server routes this plugin calls,
-  and `docs/reference-server/` contains a reference implementation of them.
+- `docs/LMS_LABS_ROUTE_CONTRACT.md` specifies the LMS Labs server routes this plugin calls.
 
 ## Support
 
